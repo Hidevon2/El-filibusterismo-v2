@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { @apply scroll-smooth; }
+  body { @apply bg-dark-academic text-parchment font-sans; }
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { @apply bg-dark-academic; }
+  ::-webkit-scrollbar-thumb { background: rgba(201, 168, 76, 0.3); border-radius: 9999px; transition: background 0.3s; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(201, 168, 76, 0.5); }
+}
+
+@layer components {
+  .section-container { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20; }
+  .section-title { @apply font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-gold-accent mb-8; }
+  .section-subtitle { @apply text-lg md:text-xl text-parchment/80 max-w-3xl leading-relaxed; }
+  .glass-card { @apply bg-faded-ink/40 backdrop-blur-md border border-gold-accent/10 rounded-xl; }
+  .gold-gradient { background: linear-gradient(135deg, #C9A84C 0%, #F5E6C8 50%, #C9A84C 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+}
+
+@keyframes particleFloat {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+}
+.particle { position: absolute; width: 3px; height: 3px; background: rgba(201, 168, 76, 0.6); border-radius: 50%; animation: particleFloat linear infinite; }
